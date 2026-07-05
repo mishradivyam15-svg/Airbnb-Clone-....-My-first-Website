@@ -1,0 +1,39 @@
+<!-- Admin Sidebar -->
+<aside class="w-64 min-h-screen bg-white border-r border-dark-100 flex-shrink-0 hidden lg:block">
+  <div class="p-6">
+    <a href="/" class="flex items-center gap-2 mb-8">
+      <svg viewBox="0 0 32 32" class="h-7 w-7 text-coral-500"><path fill="currentColor" d="M16 1c2.008 0 3.463.963 4.751 3.269l.533 1.025c1.954 3.83 6.114 12.54 7.1 14.836l.145.353c.667 1.591.91 2.472.96 3.396l.01.415-.002.201c-.088 2.264-1.306 4.006-3.381 4.835l-.2.078c-1.087.392-2.16.534-3.36.534-.82 0-1.593-.083-2.404-.262a13.9 13.9 0 0 1-2.71-.962l-.527-.262a13.4 13.4 0 0 1-.938-.53L16 27.87l-.028.016a13.4 13.4 0 0 1-.938.53l-.527.262c-.894.416-1.76.727-2.71.962-.81.18-1.584.262-2.404.262-1.2 0-2.273-.142-3.36-.534l-.2-.078C3.758 28.471 2.54 26.729 2.452 24.465l-.002-.201.01-.415c.05-.924.293-1.805.96-3.396l.145-.353c.986-2.296 5.146-11.005 7.1-14.836l.533-1.025C12.537 1.963 13.992 1 16 1z"/></svg>
+      <span class="text-lg font-bold text-dark-900">Admin Panel</span>
+    </a>
+
+    <nav class="space-y-1">
+      <a href="/admin/dashboard" class="sidebar-link <%= currentPage === 'admin-dashboard' ? 'sidebar-link-active' : '' %>">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+        Dashboard
+      </a>
+      <a href="/admin/users" class="sidebar-link <%= currentPage === 'admin-users' ? 'sidebar-link-active' : '' %>">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+        Users
+      </a>
+      <a href="/admin/host-requests" class="sidebar-link <%= currentPage === 'admin-hosts' ? 'sidebar-link-active' : '' %>">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        Host Requests
+      </a>
+      <a href="/admin/properties" class="sidebar-link <%= currentPage === 'admin-properties' ? 'sidebar-link-active' : '' %>">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+        Properties
+      </a>
+      <a href="/admin/reports" class="sidebar-link <%= currentPage === 'admin-reports' ? 'sidebar-link-active' : '' %>">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>
+        Reports
+      </a>
+
+      <div class="pt-6 mt-6 border-t border-dark-100">
+        <a href="/" class="sidebar-link">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" /></svg>
+          Back to Site
+        </a>
+      </div>
+    </nav>
+  </div>
+</aside>

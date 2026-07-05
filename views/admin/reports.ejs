@@ -1,0 +1,79 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen bg-dark-50">
+    <div class="flex">
+      <%- include('./partials/sidebar') %>
+      <div class="flex-1 p-6 lg:p-8 overflow-auto">
+        <%- include('../partials/toast') %>
+        <h1 class="text-2xl font-bold text-dark-900 mb-6">Reports</h1>
+
+        <!-- Filter Tabs -->
+        <div class="flex gap-2 mb-6">
+          <a href="/admin/reports?status=pending" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors <%= filterStatus === 'pending' ? 'bg-dark-900 text-white' : 'border border-dark-200 text-dark-600 hover:bg-dark-50' %>">
+            Pending
+          </a>
+          <a href="/admin/reports?status=resolved" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors <%= filterStatus === 'resolved' ? 'bg-dark-900 text-white' : 'border border-dark-200 text-dark-600 hover:bg-dark-50' %>">
+            Resolved
+          </a>
+          <a href="/admin/reports?status=dismissed" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors <%= filterStatus === 'dismissed' ? 'bg-dark-900 text-white' : 'border border-dark-200 text-dark-600 hover:bg-dark-50' %>">
+            Dismissed
+          </a>
+        </div>
+
+        <% if (reports.length === 0) { %>
+          <div class="bg-white rounded-2xl shadow-card border border-dark-100 p-12 text-center">
+            <svg class="w-16 h-16 mx-auto text-dark-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <h3 class="text-lg font-semibold text-dark-700 mb-1">No <%= filterStatus %> reports</h3>
+            <p class="text-dark-500">Nothing to review here.</p>
+          </div>
+        <% } else { %>
+          <div class="space-y-4">
+            <% reports.forEach(report => { %>
+              <div class="bg-white rounded-2xl shadow-card border border-dark-100 p-6">
+                <div class="flex flex-col md:flex-row gap-4">
+                  <!-- Property Info -->
+                  <% if (report.home) { %>
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                      <img src="<%= report.home.photoUrl || '/images/house1.png' %>" class="w-16 h-16 rounded-xl object-cover" />
+                      <div>
+                        <p class="font-semibold text-dark-900"><%= report.home.houseName %></p>
+                        <p class="text-xs text-dark-400"><%= report.home.location %></p>
+                      </div>
+                    </div>
+                  <% } %>
+
+                  <!-- Report Details -->
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="badge badge-red capitalize"><%= report.reason %></span>
+                      <span class="text-xs text-dark-400"><%= new Date(report.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                    </div>
+                    <p class="text-sm text-dark-700 mb-2"><%= report.description %></p>
+                    <p class="text-xs text-dark-400">Reported by: <strong><%= report.reportedBy ? report.reportedBy.firstName + ' ' + report.reportedBy.lastName : 'Unknown' %></strong> (<%= report.reportedBy ? report.reportedBy.email : '' %>)</p>
+                  </div>
+
+                  <!-- Actions -->
+                  <% if (filterStatus === 'pending') { %>
+                    <div class="flex gap-2 sm:flex-col flex-shrink-0">
+                      <form action="/admin/reports/resolve/<%= report._id %>" method="POST">
+                        <input type="hidden" name="note" value="Listing hidden after review." />
+                        <button class="btn-danger btn-sm w-full">Remove Listing</button>
+                      </form>
+                      <form action="/admin/reports/dismiss/<%= report._id %>" method="POST">
+                        <input type="hidden" name="note" value="Report reviewed and dismissed." />
+                        <button class="btn-ghost btn-sm w-full border border-dark-200">Dismiss</button>
+                      </form>
+                      <% if (report.reportedBy) { %>
+                        <!-- We warn the listing OWNER, not reporter. Need home.host for that. -->
+                      <% } %>
+                    </div>
+                  <% } %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </body>
+</html>

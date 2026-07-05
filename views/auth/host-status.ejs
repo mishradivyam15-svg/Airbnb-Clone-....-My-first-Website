@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <%- include('../partials/nav') %>
+    <%- include('../partials/toast') %>
+
+    <main class="flex-1 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl shadow-card border border-dark-100 p-8 text-center animate-slide-up">
+        <% if (applicationStatus === 'pending') { %>
+          <div class="w-20 h-20 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h1 class="text-2xl font-bold text-dark-900 mb-2">Application Pending</h1>
+          <p class="text-dark-500 mb-4">Your host application is under review. We'll notify you once a decision is made.</p>
+          <% if (applicationDate) { %>
+            <p class="text-sm text-dark-400">Submitted on <%= new Date(applicationDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %></p>
+          <% } %>
+          <span class="badge badge-yellow mt-4 text-base px-4 py-1.5">⏳ Pending Review</span>
+
+        <% } else if (applicationStatus === 'approved') { %>
+          <div class="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h1 class="text-2xl font-bold text-dark-900 mb-2">You're Approved! 🎉</h1>
+          <p class="text-dark-500 mb-6">Congratulations! You can now start listing your properties.</p>
+          <a href="/host/add-home" class="btn-primary">Add Your First Home</a>
+
+        <% } else if (applicationStatus === 'rejected') { %>
+          <div class="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h1 class="text-2xl font-bold text-dark-900 mb-2">Application Not Approved</h1>
+          <p class="text-dark-500 mb-6">Unfortunately, your application was not approved at this time. You can apply again.</p>
+          <a href="/apply-host" class="btn-primary">Apply Again</a>
+
+        <% } else { %>
+          <h1 class="text-2xl font-bold text-dark-900 mb-4">No Application Found</h1>
+          <a href="/apply-host" class="btn-primary">Apply to Become a Host</a>
+        <% } %>
+      </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

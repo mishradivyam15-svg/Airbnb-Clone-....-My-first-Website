@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <%- include('../partials/nav') %>
+    <%- include('../partials/toast') %>
+
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-dark-900 mb-8 animate-fade-in">My Favourites</h1>
+
+      <% if (favouriteHomes.length === 0) { %>
+        <div class="text-center py-20 animate-fade-in">
+          <svg class="w-20 h-20 mx-auto text-dark-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <h3 class="text-xl font-semibold text-dark-700 mb-2">No favourites yet</h3>
+          <p class="text-dark-500 mb-6">Start exploring and save homes you love!</p>
+          <a href="/homes" class="btn-primary">Browse Homes</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <% favouriteHomes.forEach((home, index) => { %>
+            <div class="property-card animate-slide-up" style="animation-delay: <%= index * 0.05 %>s">
+              <div class="relative overflow-hidden aspect-[4/3]">
+                <a href="/homes/<%= home._id %>">
+                  <img src="<%= home.photoUrl || '/images/house1.png' %>" alt="<%= home.houseName %>" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                </a>
+                <form action="/favourites/delete/<%= home._id %>" method="POST" class="absolute top-3 right-3">
+                  <button type="submit" class="w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200 shadow-sm">
+                    <svg class="w-5 h-5 text-coral-500 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </button>
+                </form>
+              </div>
+              <div class="p-4">
+                <div class="flex justify-between items-start mb-1">
+                  <a href="/homes/<%= home._id %>" class="text-[15px] font-semibold text-dark-900 hover:text-coral-600 transition-colors line-clamp-1"><%= home.houseName %></a>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-dark-900" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span class="text-sm font-medium"><%= home.rating %></span>
+                  </div>
+                </div>
+                <p class="text-sm text-dark-500"><%= home.location %></p>
+                <p class="text-[15px] mt-2"><span class="font-bold">₹<%= home.price.toLocaleString() %></span> <span class="text-dark-500">night</span></p>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

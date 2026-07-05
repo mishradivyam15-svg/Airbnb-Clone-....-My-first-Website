@@ -1,0 +1,159 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <%- include('../partials/nav') %>
+    <%- include('../partials/toast') %>
+
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fade-in">
+        <!-- Left: Image & Details -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Image -->
+          <div class="rounded-2xl overflow-hidden shadow-card">
+            <img src="<%= home.photoUrl || '/images/house1.png' %>" alt="<%= home.houseName %>" class="w-full h-64 sm:h-96 object-cover" />
+          </div>
+
+          <!-- Title & Host -->
+          <div class="flex justify-between items-start">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-dark-900"><%= home.houseName %></h1>
+              <p class="text-dark-500 mt-1"><%= home.location %></p>
+              <div class="flex items-center gap-4 mt-2 text-sm text-dark-600">
+                <span><%= home.maxGuests %> guests</span>
+                <span>·</span>
+                <span><%= home.bedrooms %> bedrooms</span>
+                <span>·</span>
+                <span><%= home.bathrooms %> bathrooms</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 bg-dark-50 px-3 py-1.5 rounded-lg">
+              <svg class="w-5 h-5 text-coral-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span class="font-bold text-dark-900"><%= home.rating %></span>
+            </div>
+          </div>
+
+          <!-- Host Info -->
+          <% if (home.host) { %>
+            <div class="flex items-center gap-4 p-5 bg-dark-50 rounded-2xl">
+              <div class="w-12 h-12 rounded-full bg-coral-500 flex items-center justify-center text-white font-bold text-lg">
+                <%= home.host.firstName.charAt(0) %>
+              </div>
+              <div>
+                <p class="font-semibold text-dark-900">Hosted by <%= home.host.firstName %> <%= home.host.lastName %></p>
+                <p class="text-sm text-dark-500">Member since <%= new Date(home.host.createdAt).getFullYear() %></p>
+              </div>
+            </div>
+          <% } %>
+
+          <hr class="border-dark-100" />
+
+          <!-- Description -->
+          <div>
+            <h2 class="text-xl font-bold text-dark-900 mb-3">About this place</h2>
+            <p class="text-dark-600 leading-relaxed"><%= home.description || 'No description provided.' %></p>
+          </div>
+
+          <hr class="border-dark-100" />
+
+          <!-- Amenities -->
+          <% if (home.amenities && home.amenities.length > 0) { %>
+            <div>
+              <h2 class="text-xl font-bold text-dark-900 mb-4">What this place offers</h2>
+              <div class="grid grid-cols-2 gap-3">
+                <% home.amenities.forEach(amenity => { %>
+                  <div class="flex items-center gap-3 text-dark-600">
+                    <svg class="w-5 h-5 text-dark-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    <span class="capitalize"><%= amenity %></span>
+                  </div>
+                <% }) %>
+              </div>
+            </div>
+            <hr class="border-dark-100" />
+          <% } %>
+
+          <!-- Report -->
+          <% if (isLoggedIn) { %>
+            <details class="group">
+              <summary class="cursor-pointer text-sm text-dark-400 hover:text-coral-500 transition-colors flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>
+                Report this listing
+              </summary>
+              <form action="/report/<%= home._id %>" method="POST" class="mt-4 p-4 bg-dark-50 rounded-xl space-y-3">
+                <select name="reason" class="form-input" required>
+                  <option value="">Select a reason</option>
+                  <option value="misleading">Misleading information</option>
+                  <option value="inappropriate">Inappropriate content</option>
+                  <option value="scam">Suspected scam</option>
+                  <option value="safety">Safety concern</option>
+                  <option value="discrimination">Discrimination</option>
+                  <option value="other">Other</option>
+                </select>
+                <textarea name="description" placeholder="Describe the issue..." class="form-input" rows="3" required minlength="10"></textarea>
+                <button type="submit" class="btn-danger btn-sm">Submit Report</button>
+              </form>
+            </details>
+          <% } %>
+        </div>
+
+        <!-- Right: Booking Card -->
+        <div class="lg:col-span-1">
+          <div class="sticky top-28 bg-white rounded-2xl shadow-card border border-dark-100 p-6 space-y-5">
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-dark-900">₹<%= home.price.toLocaleString() %></span>
+              <span class="text-dark-500">/ night</span>
+            </div>
+
+            <% if (isLoggedIn) { %>
+              <form action="/book/<%= home._id %>" method="POST" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="form-label">Check-in</label>
+                    <input type="date" name="checkIn" class="form-input" required min="<%= new Date().toISOString().split('T')[0] %>" />
+                  </div>
+                  <div>
+                    <label class="form-label">Check-out</label>
+                    <input type="date" name="checkOut" class="form-input" required />
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label">Guests</label>
+                  <select name="guests" class="form-input">
+                    <% for (let i = 1; i <= (home.maxGuests || 4); i++) { %>
+                      <option value="<%= i %>"><%= i %> guest<%= i > 1 ? 's' : '' %></option>
+                    <% } %>
+                  </select>
+                </div>
+                <button type="submit" class="btn-primary w-full text-center py-3.5">Reserve</button>
+              </form>
+            <% } else { %>
+              <a href="/login" class="btn-primary w-full text-center block py-3.5">Log in to Book</a>
+            <% } %>
+
+            <!-- Favourite -->
+            <% if (isLoggedIn) { %>
+              <% if (isFavourited) { %>
+                <form action="/favourites/delete/<%= home._id %>" method="POST">
+                  <button type="submit" class="w-full flex items-center justify-center gap-2 py-3 border border-dark-200 rounded-xl text-dark-700 hover:bg-dark-50 transition-colors font-medium">
+                    <svg class="w-5 h-5 text-coral-500 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Saved to Favourites
+                  </button>
+                </form>
+              <% } else { %>
+                <form action="/favourites" method="POST">
+                  <input type="hidden" name="id" value="<%= home._id %>">
+                  <button type="submit" class="w-full flex items-center justify-center gap-2 py-3 border border-dark-200 rounded-xl text-dark-700 hover:bg-dark-50 transition-colors font-medium">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                    Save to Favourites
+                  </button>
+                </form>
+              <% } %>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <%- include('../partials/nav') %>
+    <%- include('../partials/toast') %>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-coral-500 via-coral-600 to-rose-700 text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+      </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight animate-fade-in">
+            Find your next
+            <span class="block text-yellow-200">perfect stay</span>
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-white/80 animate-slide-up">
+            Discover unique homes and experiences around the world. From cozy cabins to luxury villas.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4 animate-slide-up">
+            <a href="/homes" class="bg-white text-coral-600 px-8 py-3.5 rounded-full font-bold hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+              Explore Homes
+            </a>
+            <% if (!isLoggedIn) { %>
+              <a href="/signup" class="border-2 border-white text-white px-8 py-3.5 rounded-full font-bold hover:bg-white/10 transition-all duration-200">
+                Join Us
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Pills -->
+    <section class="sticky top-16 sm:top-20 z-30 bg-white border-b border-dark-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex gap-6 py-4 overflow-x-auto scrollbar-hide">
+          <a href="/homes?propertyType=apartment" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">Apartments</span>
+          </a>
+          <a href="/homes?propertyType=house" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">Houses</span>
+          </a>
+          <a href="/homes?propertyType=villa" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">Villas</span>
+          </a>
+          <a href="/homes?propertyType=cabin" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21l9-9 9 9M3 21h18M9 21v-6h6v6" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">Cabins</span>
+          </a>
+          <a href="/homes?propertyType=cottage" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l9-9 9 9M5 10v10h14V10" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">Cottages</span>
+          </a>
+          <a href="/homes?propertyType=loft" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">Lofts</span>
+          </a>
+          <a href="/homes" class="flex flex-col items-center gap-1 min-w-fit px-3 py-1 text-dark-500 hover:text-dark-900 border-b-2 border-transparent hover:border-dark-900 transition-all duration-200 group">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
+            <span class="text-xs font-medium whitespace-nowrap">All</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Homes -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-dark-900 mb-8 animate-fade-in">Featured Stays</h2>
+
+      <% if (registeredHomes.length === 0) { %>
+        <!-- Empty State -->
+        <div class="text-center py-20 animate-fade-in">
+          <svg class="w-24 h-24 mx-auto text-dark-300 mb-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <h3 class="text-xl font-semibold text-dark-700 mb-2">No homes listed yet</h3>
+          <p class="text-dark-500 mb-6">Be the first to list your property!</p>
+          <% if (isLoggedIn) { %>
+            <a href="/apply-host" class="btn-primary">Become a Host</a>
+          <% } else { %>
+            <a href="/signup" class="btn-primary">Sign Up to Get Started</a>
+          <% } %>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <% registeredHomes.forEach((home, index) => { %>
+            <div class="property-card animate-slide-up" style="animation-delay: <%= index * 0.1 %>s">
+              <!-- Image -->
+              <div class="relative overflow-hidden aspect-[4/3]">
+                <a href="/homes/<%= home._id %>">
+                  <img src="<%= home.photoUrl || '/images/house1.png' %>" alt="<%= home.houseName %>"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                </a>
+                <% if (isLoggedIn) { %>
+                  <form action="/favourites" method="POST" class="absolute top-3 right-3">
+                    <input type="hidden" name="id" value="<%= home._id %>">
+                    <button type="submit" class="w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200 shadow-sm">
+                      <% if (userFavourites.includes(home._id.toString())) { %>
+                        <svg class="w-5 h-5 text-coral-500 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                      <% } else { %>
+                        <svg class="w-5 h-5 text-dark-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                      <% } %>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+              <!-- Info -->
+              <div class="p-4">
+                <div class="flex justify-between items-start mb-1">
+                  <a href="/homes/<%= home._id %>" class="text-[15px] font-semibold text-dark-900 hover:text-coral-600 transition-colors line-clamp-1"><%= home.houseName %></a>
+                  <div class="flex items-center gap-1 flex-shrink-0">
+                    <svg class="w-4 h-4 text-dark-900" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span class="text-sm font-medium"><%= home.rating %></span>
+                  </div>
+                </div>
+                <p class="text-sm text-dark-500 mb-1"><%= home.location %></p>
+                <p class="text-[15px] mt-2"><span class="font-bold">₹<%= home.price.toLocaleString() %></span> <span class="text-dark-500">night</span></p>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="text-center mt-12">
+          <a href="/homes" class="btn-secondary">View All Homes →</a>
+        </div>
+      <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

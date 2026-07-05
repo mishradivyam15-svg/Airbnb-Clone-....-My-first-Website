@@ -1,0 +1,112 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <%- include('../partials/nav') %>
+    <%- include('../partials/toast') %>
+
+    <main class="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="bg-white rounded-2xl shadow-card border border-dark-100 p-6 sm:p-8 animate-slide-up">
+        <h1 class="text-2xl font-bold text-dark-900 mb-6"><%= editing ? 'Edit' : 'List' %> Your Home</h1>
+
+        <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" class="space-y-5">
+          <% if (editing) { %>
+            <input type="hidden" name="id" value="<%= home._id %>" />
+          <% } %>
+
+          <div>
+            <label class="form-label">House Name *</label>
+            <input type="text" name="houseName" value="<%= editing ? home.houseName : '' %>"
+              placeholder="e.g. Cozy Mountain Cabin" class="form-input" required minlength="3" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">Price per Night (₹) *</label>
+              <input type="number" name="price" value="<%= editing ? home.price : '' %>"
+                placeholder="2500" class="form-input" required min="0" />
+            </div>
+            <div>
+              <label class="form-label">Location *</label>
+              <input type="text" name="location" value="<%= editing ? home.location : '' %>"
+                placeholder="e.g. Manali, Himachal Pradesh" class="form-input" required />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="form-label">Rating (0-5)</label>
+              <input type="number" name="rating" value="<%= editing ? home.rating : '4.5' %>"
+                step="0.1" min="0" max="5" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label">Property Type</label>
+              <select name="propertyType" class="form-input">
+                <option value="apartment" <%= editing && home.propertyType === 'apartment' ? 'selected' : '' %>>Apartment</option>
+                <option value="house" <%= editing && home.propertyType === 'house' ? 'selected' : '' %>>House</option>
+                <option value="villa" <%= editing && home.propertyType === 'villa' ? 'selected' : '' %>>Villa</option>
+                <option value="cabin" <%= editing && home.propertyType === 'cabin' ? 'selected' : '' %>>Cabin</option>
+                <option value="cottage" <%= editing && home.propertyType === 'cottage' ? 'selected' : '' %>>Cottage</option>
+                <option value="loft" <%= editing && home.propertyType === 'loft' ? 'selected' : '' %>>Loft</option>
+                <option value="other" <%= editing && home.propertyType === 'other' ? 'selected' : '' %>>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Max Guests</label>
+              <input type="number" name="maxGuests" value="<%= editing ? home.maxGuests : '2' %>"
+                min="1" max="20" class="form-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">Bedrooms</label>
+              <input type="number" name="bedrooms" value="<%= editing ? home.bedrooms : '1' %>"
+                min="0" max="20" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label">Bathrooms</label>
+              <input type="number" name="bathrooms" value="<%= editing ? home.bathrooms : '1' %>"
+                min="0" max="20" class="form-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Photo URL</label>
+            <input type="text" name="photoUrl" value="<%= editing ? home.photoUrl : '' %>"
+              placeholder="https://example.com/photo.jpg" class="form-input" />
+            <p class="text-xs text-dark-400 mt-1">Paste a direct link to your property photo</p>
+          </div>
+
+          <div>
+            <label class="form-label">Amenities</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-1">
+              <% const amenitiesList = ['wifi', 'parking', 'pool', 'kitchen', 'ac', 'tv', 'washer', 'heating', 'workspace']; %>
+              <% amenitiesList.forEach(a => { %>
+                <label class="flex items-center gap-2 p-2 rounded-lg border border-dark-200 hover:bg-dark-50 cursor-pointer transition-colors">
+                  <input type="checkbox" name="amenities" value="<%= a %>"
+                    class="w-4 h-4 text-coral-500 rounded focus:ring-coral-500"
+                    <%= editing && home.amenities && home.amenities.includes(a) ? 'checked' : '' %> />
+                  <span class="text-sm capitalize text-dark-700"><%= a %></span>
+                </label>
+              <% }) %>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label">Description</label>
+            <textarea name="description" rows="4" class="form-input"
+              placeholder="Describe your home — what makes it special?"><%= editing ? home.description : '' %></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="btn-primary flex-1"><%= editing ? 'Update Home' : 'List Home' %></button>
+            <a href="/host/host-home-list" class="btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

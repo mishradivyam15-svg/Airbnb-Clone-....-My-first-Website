@@ -1,0 +1,23 @@
+<% if (typeof successMessage !== 'undefined' && successMessage) { %>
+  <div class="toast toast-success" id="toastSuccess" role="alert">
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="text-sm font-medium"><%= successMessage %></p>
+    </div>
+    <button onclick="this.parentElement.remove()" class="absolute top-2 right-3 text-white/70 hover:text-white">✕</button>
+  </div>
+<% } %>
+
+<% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+  <div class="toast toast-error" id="toastError" role="alert">
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="text-sm font-medium"><%= errorMessage %></p>
+    </div>
+    <button onclick="this.parentElement.remove()" class="absolute top-2 right-3 text-white/70 hover:text-white">✕</button>
+  </div>
+<% } %>
